@@ -33,6 +33,7 @@ Links for random things that I find interesting.
   * ["Advanced C: The UB and optimizations that trick good programmers."](https://youtu.be/w3_e9vZj7D8?si=8mLTiIY4Dqj6f8-7)
 * [Red Blob Games](https://www.redblobgames.com/), by Amit Patel. Good resource for hexagonal grids.
 * [What every programmer should know about memory](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf), by Ulrich Drepper.
+* [Contour tracing algorithms](https://www.imageprocessingplace.com/downloads_V3/root_downloads/tutorials/contour_tracing_Abeer_George_Ghuneim/index.html), by Abeer George Ghuneim.
  
 ### Random
 
