@@ -17,19 +17,31 @@ permissions:
 jobs:
   deploy:
     # available images: https://github.com/actions/runner-images#available-images
-    runs-on: ubuntu-latest
+    # Pinned to 24.04. On ubuntu-latest (26.04 since 2026) only the newest patch
+    # of each Ruby series can be installed, and its newer C compiler may reject
+    # the C extensions of the old gems locked in Gemfile.lock.
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout 🛎️
       uses: actions/checkout@v3
     - name: Setup Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '3.2.2'
+        # A series, not a patch: old patch releases are not built for new images.
+        ruby-version: '3.2'
         bundler-cache: true
+    # The image's own Python refuses global pip installs.
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
     - name: Install and Build 🔧
       run: |
+        # ImageMagick resizes the images (imagemagick.enabled in _config.yml).
+        sudo apt-get update && sudo apt-get install -y imagemagick
         pip3 install --upgrade jupyter
-        npm install -g mermaid.cli
+        # Only needed for mermaid diagrams, so a failed install must not stop the deploy.
+        npm install -g mermaid.cli || echo "mermaid.cli was not installed; diagrams will not render"
         export JEKYLL_ENV=production
         bundle exec jekyll build
     - name: Deploy 🚀
